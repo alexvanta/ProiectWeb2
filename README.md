@@ -53,6 +53,38 @@ Platformă web pentru competiția **SuperLiga României — sezon regular** (o s
 
 ---
 
+## Variabile personale P19
+
+- **Ligă reală:** SuperLiga României — sezon regular (16 echipe, 30 etape tur–retur, 240 meciuri/sezon, 3/1/0 puncte; regulament ROAF FRF 2018 & RD FRF 2017 în [RULES.md](RULES.md)).
+- **Departajare (ROAF Art. 27):** intermediar prin golaveraj general → goluri marcate; final prin mini-clasament direct (`H2H_POINTS` → `H2H_GD` → `H2H_GF` → `H2H_AWAY_GF`) cu rezolvare circularitate `A > B > C > A` și fallback pe golaveraj/goluri generale.
+- **Suspendări (RD FRF + `D-005`):** cumul galbene la 4, 7, 9, 10+ (1 etapă), roșu indirect (1 etapă, anulează ambele galbene din cumul), roșu direct (1–24 etape comisie, implicit 2); consum strict pe etape jucate efectiv (nu amânări sau `bye`), reportare între sezoane și alerte retroactive fără forfait automat.
+- **Constrângeri terenuri & zile:** disponibilitate pe zile/intervale (Vineri–Luni), max 1 meci/echipă/zi, alternare stadion comun (`Arena Națională` — FCSB / Dinamo), echilibrare acasă/deplasare și ordinea identică a etapelor în retur.
+
+---
+
+## Arhitectură
+
+```text
+Browser (10 ecrane UI în română, Light/Dark, export iCal .ics)
+  │
+  ▼
+Next.js 15 App Router (src/app/, src/components/)
+  ├── Auth & RBAC pe server (src/server/auth/)  ──► cookie HTTP-only semnat HMAC (5 roluri)
+  ├── Cache per sezon fără Redis (src/server/cache/) ──► invalidat la rezultate/corecții/reprogramări
+  ├── Servicii & Queries (src/server/services/, src/server/queries/)
+  ├── Motor pur de domeniu (src/domain/)
+  │     ├── scheduler   (tur–retur par/impar + bye + terenuri/zile/stadion comun)
+  │     ├── standings   (funcție pură + lanț ROAF Art. 27, 3+ echipe & circularitate)
+  │     ├── suspensions (consum pe etape jucate, reportare transfer, alerte retroactive)
+  │     └── ical        (generator RFC 5545 .ics per echipă)
+  └── Persistență (Prisma ORM, prisma/schema.prisma)
+        │
+        ▼
+PostgreSQL (Docker Compose local)
+```
+
+---
+
 ## Stack tehnologic
 - **Frontend & Backend:** Next.js (App Router), TypeScript (strict), Tailwind CSS
 - **Bază de date & ORM:** PostgreSQL + Prisma
@@ -110,6 +142,8 @@ npm run test:e2e
 ---
 
 ## Documentație repo
+- [SUBMISSION.md](SUBMISSION.md) — fișa de predare P19, self-check DoD și ghidul de verificare a twist-ului în 2 minute
+- [API.md](API.md) — documentația completă a celor 19 endpoint-uri HTTP/JSON & iCal (`C-001`)
 - [AGENTS.md](AGENTS.md) — reguli de lucru și definiția de „done”
 - [CONTEXT.md](CONTEXT.md) — vocabularul aprobat al proiectului
 - [INTERVIEW.md](INTERVIEW.md) — interviul de analiză a cerințelor și validarea pe sezonul real 2025/2026
