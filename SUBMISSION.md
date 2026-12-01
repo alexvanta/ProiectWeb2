@@ -2,7 +2,7 @@
 
 - **Proiect:** P19 — SuperLiga României (sezon regular): fixtures, clasament, suspendări
 - **Student:** Vanță Alexandru-Mihai
-- **Live URL:** `[DE COMPLETAT DUPĂ DEPLOY LIVE]`
+- **Live URL:** https://p19-liga-amatori.vercel.app/
 - **Repo:** `https://github.com/alexvanta/ProiectWeb2.git`
 - **Rulare locală:** `docker compose up -d && npx prisma migrate dev && npm run db:seed && npm run dev` (vezi [README.md](README.md))
 - **Comanda de teste:** `npm test`
@@ -63,7 +63,7 @@
 | 10 ecrane UI în română (Light & Dark) + suite E2E Playwright | `OK` | `src/app/` (6 publice + 4 autentificate), `docs/design/registry.yaml`, `tests/e2e/public-flows.spec.ts`, `tests/e2e/role-flows.spec.ts` |
 | Documentație API completă + Contract în ledger | `OK` | `API.md` (19 endpoint-uri), `docs/agents/CONTRACTS.md` (`C-001`), `python3 docs/agents/tools/ledger-lint.py` → `✓ ledger ok` |
 | CI automat GitHub Actions | `OK` | `.github/workflows/ci.yml` (`npm ci`, `prisma generate`, `ledger-lint`, `typecheck`, `lint`, `test`, `build`) |
-| Deploy Live URL | `PARTIAL` | `[DE COMPLETAT DUPĂ DEPLOY LIVE]` — aplicația este verificată local via Docker Compose (`README.md`) |
+| Deploy Live URL | `OK` | Deploy live pe Vercel + Neon: https://p19-liga-amatori.vercel.app/ (plus rulare locală via Docker Compose în `README.md`) |
 | Minim 8 decizii `approved` în `docs/agents/DECISIONS.md` | `OK` | 9 decizii `approved` (`D-001`–`D-009`) în `docs/agents/DECISIONS.md`, validate cu `python3 docs/agents/tools/ledger-lint.py` → `✓ ledger ok` |
 | Minim 10 intrări în `AI_LOG.md` în formatul cerut | `OK` | 12 intrări cronologice în `AI_LOG.md` în formatul `Unealta / Ce am cerut / Ce am primit / Ce am făcut cu ea`, corelate cu `git log` |
 | Istoric Git (>= 25 commit-uri, >= 8 zile distincte) | `PARTIAL` | 25 commit-uri (inclusiv predarea curentă) pe 6 zile distincte (fără fișiere `.env` sau secrete în istoric) |
@@ -72,14 +72,13 @@
 
 ## Ce nu am terminat și de ce
 
-1. **Deploy public (`Live URL`):** marcat `[DE COMPLETAT DUPĂ DEPLOY LIVE]` — aplicația a fost configurată și testată local cu PostgreSQL prin Docker Compose (conform `Q-004`), urmând să fie publicată și completat URL-ul final înainte de predarea definitivă.
-2. **Zile distincte în istoricul Git (`PARTIAL` în tabelul DoD):** 6 zile distincte până la acest commit (pragul de 25 commit-uri este atins), urmând să fie completat cu ultimele commit-uri de deploy și verificare live.
+1. **Zile distincte în istoricul Git (`PARTIAL` în tabelul DoD):** 6 zile distincte până la acest commit (pragul de 25+ commit-uri este atins), toate funcționalitățile P19 și deploy-ul live fiind finalizate.
 
 ---
 
 ## Cum verifici twist-ul în 2 minute
 
-Presupunând aplicația pornită local (`docker compose up -d && npx prisma migrate dev && npm run db:seed && npm run dev`, deschisă la `http://localhost:3000`):
+Deschide aplicația live la https://p19-liga-amatori.vercel.app/ (sau pornește-o local cu `docker compose up -d && npx prisma migrate dev && npm run db:seed && npm run dev` la `http://localhost:3000`):
 
 1. **Verificare departajare pe clasament (ROAF Art. 27):**
    - Pe pagina principală (`/`), selectează sezonul **Sezon 2025/2026** (finalizat) și verifică pozițiile **#12 Petrolul Ploiești (32 pct)** și **#13 Csíkszereda Miercurea Ciuc (32 pct)**, departajate determinist prin criteriile directe din `src/domain/standings.ts`.
