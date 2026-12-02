@@ -97,8 +97,8 @@ export default async function StatisticsPage({
               <thead>
                 <tr>
                   <th scope="col">Jucător</th>
-                  <th scope="col">Echipă curentă</th>
-                  <th scope="col">Motiv</th>
+                  <th scope="col">Echipă</th>
+                  <th scope="col" className="col-hide-xs">Motiv</th>
                   <th scope="col" className="col-hide-sm">Origine</th>
                   <th scope="col" className="col-num">Status</th>
                 </tr>
@@ -113,6 +113,7 @@ export default async function StatisticsPage({
                 ) : (
                   activeSuspensions.map((s) => {
                     const team = s.player.registrations[0]?.team;
+                    const reasonLabel = REASON_LABELS[s.reason] ?? s.reason;
                     return (
                       <tr key={s.id}>
                         <td>
@@ -122,6 +123,7 @@ export default async function StatisticsPage({
                           >
                             {s.player.fullName}
                           </Link>
+                          <span className="mobile-only-sub">{reasonLabel}</span>
                         </td>
                         <td>
                           {team ? (
@@ -139,7 +141,7 @@ export default async function StatisticsPage({
                             "—"
                           )}
                         </td>
-                        <td>{REASON_LABELS[s.reason] ?? s.reason}</td>
+                        <td className="col-hide-xs">{reasonLabel}</td>
                         <td className="col-hide-sm" style={{ color: "var(--text-muted)", fontSize: "12px" }}>
                           {s.originSeason.name}
                           {s.originSeasonId !== current.id ? " (Reportată)" : ""}
@@ -157,14 +159,7 @@ export default async function StatisticsPage({
         </section>
 
         {/* Top Scorers + Cards Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "var(--space-5)",
-            alignItems: "start",
-          }}
-        >
+        <div className="responsive-two-col">
           {/* Top Scorers */}
           <section className="panel animate-enter" style={{ animationDelay: "80ms" }}>
             <div className="panel-header">

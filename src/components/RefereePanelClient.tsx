@@ -281,7 +281,7 @@ export function RefereePanelClient({
                       onChange={(e) =>
                         setReviewNotes((prev) => ({ ...prev, [alert.id]: e.target.value }))
                       }
-                      style={{ width: "180px" }}
+                      style={{ width: "min(180px, 100%)", flex: "1 1 140px" }}
                     />
                     <button
                       type="button"
@@ -301,14 +301,7 @@ export function RefereePanelClient({
       </section>
 
       {/* Result Entry & Reschedule Forms */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-          gap: "var(--space-5)",
-          alignItems: "start",
-        }}
-      >
+      <div className="responsive-two-col">
         <form onSubmit={handleSaveResult} className="panel animate-enter">
           <div className="panel-header panel-header-subtle">
             <h2 className="panel-title">Introducere / Corecție rezultat</h2>
@@ -333,7 +326,7 @@ export function RefereePanelClient({
 
             {currentFx ? (
               <>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "12px" }}>
                   <div className="field">
                     <label htmlFor="ref-home-goals" className="team-cell">
                       <TeamCrest
@@ -408,15 +401,7 @@ export function RefereePanelClient({
                   </div>
 
                   {events.map((ev, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "1fr 1fr 64px auto",
-                        gap: "6px",
-                        alignItems: "center",
-                      }}
-                    >
+                    <div key={idx} className="ref-event-row">
                       <select
                         className="p19-select"
                         value={ev.playerId}

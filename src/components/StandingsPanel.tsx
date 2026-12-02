@@ -333,6 +333,7 @@ export function StandingsPanel({
                       <th
                         key={col}
                         scope="col"
+                        className={col === "MJ" ? "col-mj" : "col-wdl"}
                         tabIndex={0}
                         data-col-tooltip={COLUMN_TIPS[col]}
                         aria-label={`${col} — ${COLUMN_TIPS[col]}`}
@@ -372,6 +373,7 @@ export function StandingsPanel({
                     </th>
                     <th
                       scope="col"
+                      className="col-dg"
                       tabIndex={0}
                       data-col-tooltip={COLUMN_TIPS.DG}
                       aria-label={`DG — ${COLUMN_TIPS.DG}`}
@@ -488,13 +490,13 @@ export function StandingsPanel({
                             ) : null}
                           </div>
                         </td>
-                        <td className="tabular">{played}</td>
-                        <td className="tabular">{won}</td>
-                        <td className="tabular">{drawn}</td>
-                        <td className="tabular">{lost}</td>
+                        <td className="col-mj tabular">{played}</td>
+                        <td className="col-wdl tabular">{won}</td>
+                        <td className="col-wdl tabular">{drawn}</td>
+                        <td className="col-wdl tabular">{lost}</td>
                         <td className="col-gf tabular">{gf}</td>
                         <td className="col-ga tabular">{ga}</td>
-                        <td className="tabular">{gd > 0 ? `+${gd}` : gd}</td>
+                        <td className="col-dg tabular">{gd > 0 ? `+${gd}` : gd}</td>
                         <td className="col-pts tabular">{pts}</td>
                         <td className="col-form">
                           <FormStrip
@@ -543,7 +545,7 @@ export function StandingsPanel({
                     <th scope="col" className="col-pos">#</th>
                     <th scope="col" className="col-player">Jucător</th>
                     <th scope="col" style={{ textAlign: "left" }}>Echipă</th>
-                    <th scope="col" style={{ textAlign: "right" }}>Cartonașe</th>
+                    <th scope="col" className="col-hide-xs" style={{ textAlign: "right" }}>Cartonașe</th>
                     <th scope="col" className="col-goals">Goluri</th>
                   </tr>
                 </thead>
@@ -597,7 +599,7 @@ export function StandingsPanel({
                               <span className="team-name">{sc.teamName}</span>
                             </Link>
                           </td>
-                          <td style={{ textAlign: "right" }}>
+                          <td className="col-hide-xs" style={{ textAlign: "right" }}>
                             <span style={{ display: "inline-flex", gap: "6px" }}>
                               {sc.yellowCards > 0 ? <CardCountBadge type="yellow" count={sc.yellowCards} /> : null}
                               {sc.redCards > 0 ? <CardCountBadge type="red" count={sc.redCards} /> : null}

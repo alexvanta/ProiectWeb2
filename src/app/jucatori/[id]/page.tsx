@@ -96,7 +96,7 @@ export default async function PlayerProfilePage({
                 <tr>
                   <th scope="col">Sezon</th>
                   <th scope="col">Echipă</th>
-                  <th scope="col" className="col-num">Nr. tricou</th>
+                  <th scope="col" className="col-num col-hide-xs">Nr. tricou</th>
                   <th scope="col" className="col-num">Status</th>
                 </tr>
               </thead>
@@ -122,7 +122,7 @@ export default async function PlayerProfilePage({
                         <span className="team-name">{reg.team.name}</span>
                       </Link>
                     </td>
-                    <td className="col-num tabular">{reg.shirtNumber ?? "—"}</td>
+                    <td className="col-num col-hide-xs tabular">{reg.shirtNumber ?? "—"}</td>
                     <td className="col-num">
                       <span className="status-badge status-neutral">
                         {reg.leftAt ? "Transferat" : reg.isCaptain ? "Căpitan" : "Activ"}

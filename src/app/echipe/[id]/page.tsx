@@ -150,7 +150,7 @@ export default async function TeamProfilePage({
 
       <div className="main-grid">
         {/* Left Column: Squad + Fixtures */}
-        <div style={{ display: "grid", gap: "var(--space-5)" }}>
+        <div style={{ display: "grid", gap: "var(--space-5)", minWidth: 0 }}>
           {/* Squad Table */}
           <section className="panel animate-enter" style={{ animationDelay: "40ms" }}>
             <div className="panel-header">
@@ -161,7 +161,7 @@ export default async function TeamProfilePage({
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th scope="col" className="col-center" style={{ width: "48px" }}>#</th>
+                    <th scope="col" className="col-center col-hide-xs" style={{ width: "48px" }}>#</th>
                     <th scope="col">Jucător</th>
                     <th scope="col" className="col-hide-sm">Post</th>
                     <th scope="col" className="col-num">Goluri</th>
@@ -178,10 +178,18 @@ export default async function TeamProfilePage({
                     );
                     return (
                       <tr key={reg.id}>
-                        <td className="col-center">
+                        <td className="col-center col-hide-xs">
                           <span className="jersey-num tabular">{reg.shirtNumber ?? "—"}</span>
                         </td>
                         <td>
+                          {reg.shirtNumber ? (
+                            <span
+                              className="mobile-only-inline tabular"
+                              style={{ color: "var(--text-muted)", marginRight: "5px", fontWeight: 600 }}
+                            >
+                              #{reg.shirtNumber}
+                            </span>
+                          ) : null}
                           <Link
                             href={`/jucatori/${reg.player.slug}`}
                             style={{ fontWeight: 600, color: "var(--text-primary)" }}
@@ -229,7 +237,7 @@ export default async function TeamProfilePage({
                     <th scope="col">Etapă</th>
                     <th scope="col">Meci</th>
                     <th scope="col" className="col-center">Scor</th>
-                    <th scope="col" className="col-num">Status</th>
+                    <th scope="col" className="col-num col-hide-xs">Status</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -241,7 +249,8 @@ export default async function TeamProfilePage({
                     return (
                       <tr key={fx.id}>
                         <td className="tabular" style={{ fontWeight: 600, color: "var(--text-primary)", whiteSpace: "nowrap" }}>
-                          Etapa {fx.roundNumber}
+                          <span className="desktop-only-inline">Etapa {fx.roundNumber}</span>
+                          <span className="mobile-only-inline">Et. {fx.roundNumber}</span>
                         </td>
                         <td>
                           <Link
@@ -273,7 +282,7 @@ export default async function TeamProfilePage({
                             {isPlayed ? `${fx.homeGoals} – ${fx.awayGoals}` : "vs"}
                           </span>
                         </td>
-                        <td className="col-num">
+                        <td className="col-num col-hide-xs">
                           <FixtureStatusBadge status={fx.status} />
                         </td>
                       </tr>

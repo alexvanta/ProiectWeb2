@@ -709,10 +709,27 @@ a {
   align-items: start;
 }
 
+.main-grid > *,
+.detail-grid > * {
+  min-width: 0;
+}
+
+.responsive-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.responsive-two-col > * {
+  min-width: 0;
+}
+
 .side-stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  min-width: 0;
 }
 
 .panel,
@@ -722,6 +739,8 @@ a {
   border-radius: var(--radius-lg);
   box-shadow: inset 0 1px 0 var(--surface-highlight), var(--shadow-card);
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
   transition: background-color var(--motion-base), border-color var(--motion-base);
 }
 
@@ -1726,7 +1745,12 @@ a.match-item:hover {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+  flex-wrap: wrap;
   font-size: 13px;
+}
+
+.summary-row > div {
+  min-width: 0;
 }
 
 .summary-name { font-weight: 600; color: var(--text-primary); display: block; }
@@ -1815,6 +1839,7 @@ a.match-item:hover {
   color: var(--accent-primary);
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -2011,9 +2036,16 @@ a.match-item:hover {
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  flex: 1 1 260px;
+  flex: 1 1 200px;
+  min-width: 0;
   font-size: 13px;
   line-height: 19px;
+}
+
+.alert-retro-content > div,
+.alert-body > div {
+  min-width: 0;
+  word-break: break-word;
 }
 
 .alert-retro-title,
@@ -2325,6 +2357,7 @@ a.match-item:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -2397,7 +2430,7 @@ table.roster tbody tr:hover {
 
 .diff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: var(--space-2);
 }
 
@@ -2407,6 +2440,8 @@ table.roster tbody tr:hover {
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   font-size: 11.5px;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -2495,10 +2530,47 @@ table.roster tbody tr:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: var(--space-2);
   font-size: 13px;
   color: var(--text-primary);
   transition: background-color var(--motion-fast);
+}
+
+.team-dir-link > * {
+  min-width: 0;
+}
+
+.mobile-only-sub,
+.mobile-only-inline {
+  display: none;
+}
+
+.desktop-only-inline {
+  display: inline;
+}
+
+.admin-tabs {
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.match-sheet-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.ref-event-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 64px auto;
+  gap: 6px;
+  align-items: center;
 }
 
 .team-dir-link:last-child { border-bottom: none; }
@@ -2551,25 +2623,39 @@ table.roster tbody tr:hover {
   }
 
   .match-row {
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: var(--space-2);
   }
 
-  .cell-dt { grid-column: 1 / 2; font-size: 12px; }
-  .cell-pitch { grid-column: 2 / 4; justify-content: flex-end; }
-  .cell-home { grid-column: 1 / 2; }
+  .cell-dt { grid-column: 1 / 2; font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .cell-pitch { grid-column: 2 / 4; justify-content: flex-end; min-width: 0; }
+  .cell-home { grid-column: 1 / 2; min-width: 0; }
   .score-box { grid-column: 2 / 3; min-width: 62px; }
-  .cell-away { grid-column: 3 / 4; }
+  .cell-away { grid-column: 3 / 4; min-width: 0; }
   .cell-status { grid-column: 1 / 4; justify-content: space-between; padding-top: var(--space-1); }
 }
 
 @media (max-width: 767px) {
-  .header-inner { padding: var(--space-2) var(--space-3); }
-  .nav-link, .btn, .p19-btn-primary, .p19-btn-secondary, .select-control { min-height: 44px; }
+  .header-inner { padding: var(--space-2) var(--space-3); gap: 6px; }
+  .brand-group { gap: var(--space-2); min-width: 0; overflow: hidden; }
+  .brand-logo-wrap { height: 30px; }
+  .brand-logo-img { height: 30px; max-width: 56px; }
+  .brand-title { font-size: 16px; line-height: 18px; }
+  .brand-sub { font-size: 11px; line-height: 14px; }
+  .main-nav { gap: 4px; }
+  .nav-link { min-height: 36px; padding: 0 10px; font-size: 13px; }
   .nav-link.active::after { bottom: 2px; }
+  .header-actions { width: 100%; gap: 6px; min-width: 0; }
+  .season-select-wrap { flex: 1 1 160px; min-width: 0; max-width: 100%; }
+  .season-select-wrap .select-control { width: 100%; min-width: 0; max-width: 100%; }
+  .header-actions .demo-pill { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .btn, .p19-btn-primary, .p19-btn-secondary, .select-control { min-height: 40px; }
   .container, .p19-container { padding: var(--space-4) var(--space-3) var(--space-8); }
   .filter-grid { grid-template-columns: 1fr; }
   .toast-region { right: var(--space-3); bottom: var(--space-3); left: var(--space-3); max-width: none; }
+
+  .panel-title { white-space: normal; font-size: 18px; line-height: 23px; }
+  .demo-pill { white-space: normal; max-width: 100%; }
 
   .col-gf, .col-ga, .col-form, .col-hide-sm { display: none; }
 
@@ -2583,7 +2669,9 @@ table.roster tbody tr:hover {
   .panel-header { padding: var(--space-3); }
   .panel-header-left { width: 100%; justify-content: space-between; }
   .panel-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .panel-tabs.admin-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel-tab { min-height: 36px; padding: 6px 4px; text-align: center; font-size: 11px; }
+  .admin-tabs .panel-tab { white-space: normal; line-height: 1.25; padding: 6px 6px; }
 
   .scoreboard-main { grid-template-columns: 1fr; gap: var(--space-4); padding: var(--space-5) var(--space-4); }
   .sb-team-home, .sb-team-away { align-items: center; text-align: center; }
@@ -2594,6 +2682,110 @@ table.roster tbody tr:hover {
 }
 
 @media (max-width: 639px) {
+  .col-hide-xs, .col-wdl { display: none; }
+  .mobile-only-sub {
+    display: block;
+    font-size: 11.5px;
+    line-height: 15px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 2px;
+    word-break: break-word;
+  }
+  .mobile-only-inline { display: inline; }
+  .desktop-only-inline { display: none; }
+
+  .page-head { padding: var(--space-3) var(--space-4); gap: var(--space-2); }
+  .page-title { font-size: 24px; line-height: 28px; }
+  .team-hero { padding: var(--space-4); gap: var(--space-3); }
+  .team-hero-main { gap: var(--space-3); }
+
+  .btn,
+  .p19-btn-primary,
+  .p19-btn-secondary {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    font-size: 12.5px;
+    padding: 6px 10px;
+  }
+
+  /* Standings table: fit 5 columns (#, Echipă, MJ, DG, Pct) cleanly in 360px */
+  table.standings {
+    table-layout: fixed;
+    font-size: 12.5px;
+  }
+  table.standings thead th,
+  table.standings tbody td { padding: 8px 3px; }
+  table.standings thead th.col-pos,
+  table.standings tbody td.col-pos { width: 32px; padding-left: 6px; padding-right: 2px; }
+  table.standings thead th.col-team,
+  table.standings tbody td.col-team { width: auto; padding-left: 4px; padding-right: 4px; }
+  table.standings thead th.col-mj,
+  table.standings tbody td.col-mj { width: 32px; }
+  table.standings thead th.col-dg,
+  table.standings tbody td.col-dg { width: 38px; }
+  table.standings thead th.col-pts,
+  table.standings tbody td.col-pts { width: 38px; padding-right: 6px; }
+  .tie-tag { display: none; }
+
+  /* Scorers table: fit (#, Jucător, Echipă, Goluri) cleanly in 360px */
+  table.scorers {
+    table-layout: fixed;
+    font-size: 12px;
+  }
+  table.scorers thead th,
+  table.scorers tbody td { padding: 8px 4px; }
+  table.scorers thead th.col-pos,
+  table.scorers tbody td.col-pos { width: 32px; padding-left: 6px; padding-right: 2px; }
+  table.scorers thead th.col-goals,
+  table.scorers tbody td.col-goals { width: 48px; padding-right: 8px; }
+  table.scorers tbody td { overflow: hidden; }
+  table.scorers tbody td a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  table.scorers tbody td a.team-cell {
+    display: flex;
+  }
+
+  /* Generic data tables on mobile */
+  table.data-table {
+    font-size: 12px;
+  }
+  table.data-table thead th,
+  table.data-table tbody td { padding: 8px 6px; }
+  table.data-table thead th:first-child,
+  table.data-table tbody td:first-child { padding-left: 10px; }
+  table.data-table thead th:last-child,
+  table.data-table tbody td:last-child { padding-right: 10px; }
+  table.data-table .status-badge { font-size: 11px; padding: 2px 6px; }
+  table.data-table .score-pill { min-width: 44px; font-size: 12.5px; padding: 2px 5px; }
+
+  /* D3 Tie-breaker mini grid */
+  .tiebreak-panel { padding: var(--space-3); }
+  .mini-grid-row { grid-template-columns: minmax(0, 1fr) 34px 40px 40px; }
+  .mini-grid-cell { padding: 6px 4px; font-size: 11.5px; }
+  .mini-grid-cell:first-child { padding-left: 8px; min-width: 0; }
+  .tiebreak-team-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Fixtures match rows */
+  .match-row { padding: var(--space-3); gap: 6px; }
+  .score-box { min-width: 48px; font-size: 13px; padding: 3px 6px; }
+
+  /* Match detail scoreboard, timeline, rosters & audit diffs */
+  .sb-team-name { font-size: 22px; line-height: 26px; }
+  .sb-score { font-size: 36px; line-height: 40px; }
+  .sb-score-block { padding: var(--space-2) var(--space-4); }
+  table.roster td { padding: 7px 8px; }
+  .diff-box { white-space: pre-wrap; word-break: break-word; }
+
   .timeline-header { display: none; }
   .timeline::before { left: 36px; transform: none; }
   .tl-item { grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-2); }
@@ -2603,6 +2795,14 @@ table.roster tbody tr:hover {
   .tl-slot-home .tl-card { flex-direction: row; }
   .tl-card { width: 100%; }
   .tl-divider { justify-content: flex-start; padding-left: 16px; }
+
+  /* Referee event row stacks cleanly on mobile */
+  .ref-event-row {
+    grid-template-columns: minmax(0, 1fr) 64px auto;
+  }
+  .ref-event-row > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

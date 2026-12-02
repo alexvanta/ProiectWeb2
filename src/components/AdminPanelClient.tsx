@@ -84,7 +84,7 @@ export function AdminPanelClient({
   return (
     <div style={{ display: "grid", gap: "var(--space-5)" }}>
       {/* Segmented Tabs matching mockup */}
-      <div className="panel-tabs" role="tablist" style={{ width: "fit-content" }}>
+      <div className="panel-tabs admin-tabs" role="tablist">
         {(
           [
             { id: "SCHEDULE", label: "Generator program" },
@@ -141,7 +141,7 @@ export function AdminPanelClient({
           </div>
 
           <div style={{ padding: "var(--space-5)", display: "grid", gap: "var(--space-4)" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "12px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "12px" }}>
               <div className="field">
                 <label htmlFor="adm-sched-season">Sezon</label>
                 <select
@@ -235,7 +235,7 @@ export function AdminPanelClient({
           </div>
 
           <div style={{ padding: "var(--space-5)", display: "grid", gap: "var(--space-4)" }}>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "12px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: "12px" }}>
               <div className="field">
                 <label htmlFor="adm-tr-player">Jucător</label>
                 <select id="adm-tr-player" className="p19-select" value={trPlayerId} onChange={(e) => setTrPlayerId(e.target.value)}>
@@ -269,7 +269,7 @@ export function AdminPanelClient({
       ) : null}
 
       {tab === "TEAMS_PITCHES" ? (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "var(--space-5)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "var(--space-5)" }}>
           <form
             className="panel animate-enter"
             onSubmit={async (e) => {
@@ -359,7 +359,7 @@ export function AdminPanelClient({
               <h2 className="panel-title">Creează cont utilizator (exclusiv Admin, D-002)</h2>
             </div>
             <div style={{ padding: "var(--space-5)", display: "grid", gap: "12px" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "10px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))", gap: "10px" }}>
                 <input required type="email" className="p19-input" placeholder="Email" value={userEmail} onChange={(e) => setUserEmail(e.target.value)} />
                 <input required className="p19-input" placeholder="Nume complet" value={userName} onChange={(e) => setUserName(e.target.value)} />
                 <input required type="password" minLength={6} className="p19-input" placeholder="Parolă (min 6)" value={userPass} onChange={(e) => setUserPass(e.target.value)} />
@@ -393,15 +393,18 @@ export function AdminPanelClient({
                 <thead>
                   <tr>
                     <th scope="col">Nume</th>
-                    <th scope="col">Email</th>
+                    <th scope="col" className="col-hide-xs">Email</th>
                     <th scope="col" className="col-num">Rol</th>
                   </tr>
                 </thead>
                 <tbody>
                   {users.map((u) => (
                     <tr key={u.id}>
-                      <td style={{ fontWeight: 600, color: "var(--text-primary)" }}>{u.name}</td>
-                      <td className="mono">{u.email}</td>
+                      <td style={{ fontWeight: 600, color: "var(--text-primary)" }}>
+                        {u.name}
+                        <span className="mobile-only-sub mono">{u.email}</span>
+                      </td>
+                      <td className="mono col-hide-xs">{u.email}</td>
                       <td className="col-num">
                         <span className="status-badge status-neutral">{u.role}</span>
                       </td>
