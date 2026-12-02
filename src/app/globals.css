@@ -2689,64 +2689,15 @@ table.roster tbody tr:hover {
   }
   table.standings thead th.col-pos,
   table.standings tbody td.col-pos {
-    position: sticky;
-    left: 0;
-    z-index: 3;
     width: 34px;
     min-width: 34px;
     padding-left: 8px;
     padding-right: 4px;
-    background: var(--bg-surface);
-  }
-  table.standings thead th.col-pos {
-    z-index: 5;
-    background: var(--bg-subtle);
   }
   table.standings thead th.col-team,
   table.standings tbody td.col-team {
-    position: sticky;
-    left: 34px;
-    z-index: 3;
-    background: var(--bg-surface);
     padding-left: 6px;
     padding-right: 10px;
-    box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.14);
-  }
-  table.standings thead th.col-team {
-    z-index: 5;
-    background: var(--bg-subtle);
-  }
-  [data-theme="dark"] table.standings thead th.col-team,
-  [data-theme="dark"] table.standings tbody td.col-team {
-    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.55);
-  }
-  table.standings tbody tr:hover td.col-pos,
-  table.standings tbody tr:hover td.col-team {
-    background: var(--bg-subtle);
-  }
-  table.standings tbody tr.d3-group-hover td.col-pos,
-  table.standings tbody tr.d3-group-hover td.col-team {
-    background: color-mix(in srgb, var(--alert-retro-bg) 52%, var(--bg-surface));
-  }
-  table.standings tbody tr.d3-team-active td.col-pos,
-  table.standings tbody tr.d3-team-active td.col-team {
-    background: var(--alert-retro-bg);
-  }
-  table.standings tbody tr.form-pair-self td.col-pos,
-  table.standings tbody tr.form-pair-self td.col-team,
-  table.standings tbody tr.form-pair-self:hover td.col-pos,
-  table.standings tbody tr.form-pair-self:hover td.col-team {
-    background: color-mix(in srgb, var(--accent-primary) 12%, var(--bg-surface));
-  }
-  table.standings tbody tr.form-pair-opp td.col-pos,
-  table.standings tbody tr.form-pair-opp td.col-team,
-  table.standings tbody tr.form-pair-opp:hover td.col-pos,
-  table.standings tbody tr.form-pair-opp:hover td.col-team {
-    background: color-mix(in srgb, var(--match-hl-opp-accent) 10%, var(--bg-surface));
-  }
-  table.standings tbody tr.standings-row-jump-highlight td.col-pos,
-  table.standings tbody tr.standings-row-jump-highlight td.col-team {
-    background: color-mix(in srgb, var(--accent-primary) 16%, var(--bg-surface));
   }
   table.standings thead th.col-pts,
   table.standings tbody td.col-pts {
@@ -2812,25 +2763,7 @@ table.roster tbody tr:hover {
     padding-right: 10px;
   }
   table.data-table thead th:first-child,
-  table.data-table tbody td:first-child {
-    position: sticky;
-    left: 0;
-    z-index: 3;
-    padding-left: 10px;
-    background: var(--bg-surface);
-    box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.12);
-  }
-  table.data-table thead th:first-child {
-    z-index: 5;
-    background: var(--bg-subtle);
-  }
-  [data-theme="dark"] table.data-table thead th:first-child,
-  [data-theme="dark"] table.data-table tbody td:first-child {
-    box-shadow: 2px 0 8px -2px rgba(0, 0, 0, 0.50);
-  }
-  table.data-table tbody tr:hover td:first-child {
-    background: var(--bg-subtle);
-  }
+  table.data-table tbody td:first-child { padding-left: 10px; }
   table.data-table thead th:last-child,
   table.data-table tbody td:last-child { padding-right: 10px; }
   table.data-table .status-badge { font-size: 11px; padding: 2px 6px; }
