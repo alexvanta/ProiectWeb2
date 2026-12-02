@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { Calendar, CheckCircle2, MapPin, RotateCcw, X } from "lucide-react";
 import { TeamCrest } from "./TeamCrest";
 import { FixtureStatusBadge } from "./StatusBadges";
@@ -83,6 +83,7 @@ export function FixturesClient({
   const [pitchFilter, setPitchFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [toast, setToast] = useState<string | null>(null);
+  const [isFiltering, startTransition] = useTransition();
 
   const rounds = useMemo(() => {
     return Array.from(new Set(fixtures.map((f) => f.roundNumber))).sort((a, b) => a - b);
@@ -119,10 +120,12 @@ export function FixturesClient({
   const exportTeamName = teams.find((t) => t.id === exportTeamId)?.name ?? "echipă";
 
   const handleReset = () => {
-    setRoundFilter("");
-    setTeamFilter("");
-    setPitchFilter("");
-    setStatusFilter("");
+    startTransition(() => {
+      setRoundFilter("");
+      setTeamFilter("");
+      setPitchFilter("");
+      setStatusFilter("");
+    });
   };
 
   const handleIcalExport = () => {
@@ -165,7 +168,10 @@ export function FixturesClient({
               id="f-round"
               className="select-control"
               value={roundFilter}
-              onChange={(e) => setRoundFilter(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                startTransition(() => setRoundFilter(value));
+              }}
             >
               <option value="">Toate etapele</option>
               {rounds.map((r) => (
@@ -182,7 +188,10 @@ export function FixturesClient({
               id="f-team"
               className="select-control"
               value={teamFilter}
-              onChange={(e) => setTeamFilter(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                startTransition(() => setTeamFilter(value));
+              }}
             >
               <option value="">Toate echipele</option>
               {teams.map((t) => (
@@ -199,7 +208,10 @@ export function FixturesClient({
               id="f-pitch"
               className="select-control"
               value={pitchFilter}
-              onChange={(e) => setPitchFilter(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                startTransition(() => setPitchFilter(value));
+              }}
             >
               <option value="">Toate terenurile</option>
               {pitches.map((p) => (
@@ -216,7 +228,10 @@ export function FixturesClient({
               id="f-status"
               className="select-control"
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                startTransition(() => setStatusFilter(value));
+              }}
             >
               <option value="">Toate statusurile</option>
               <option value="SCHEDULED">Programat</option>
@@ -244,7 +259,11 @@ export function FixturesClient({
       </section>
 
       {/* Rounds List (ascending order) */}
-      <div className="rounds-stack">
+      <div
+        className="rounds-stack"
+        style={{ opacity: isFiltering ? 0.72 : 1, transition: "opacity 120ms ease" }}
+        aria-busy={isFiltering}
+      >
         {groupedByRound.length === 0 ? (
           <div className="panel" style={{ padding: "var(--space-8) var(--space-4)", textAlign: "center" }}>
             <h2 className="panel-title" style={{ justifyContent: "center", marginBottom: "var(--space-2)" }}>

@@ -7,7 +7,11 @@ import type {
   StandingsResult,
   StandingsTeamInput,
 } from "@/domain/types";
-import { seasonCache, type SeasonCacheStore } from "@/server/cache/seasonCache";
+import {
+  cachedBySeason,
+  seasonCache,
+  type SeasonCacheStore,
+} from "@/server/cache/seasonCache";
 import { DomainValidationError } from "@/server/auth/rbac";
 import { extractSeasonRules } from "./seasonRules";
 
@@ -23,57 +27,75 @@ export interface StandingsRepo {
 
 const prismaStandingsRepo: StandingsRepo = {
   async loadSeasonData(seasonId: string) {
-    const season = await prisma.season.findUnique({
-      where: { id: seasonId },
-      include: {
-        seasonTeams: {
-          include: {
-            team: {
-              select: { id: true, name: true, shortName: true },
+    return cachedBySeason(seasonId, ["standings-raw"], async () => {
+      const season = await prisma.season.findUnique({
+        where: { id: seasonId },
+        select: {
+          id: true,
+          status: true,
+          pointsWin: true,
+          pointsDraw: true,
+          pointsLoss: true,
+          matchDurationMinutes: true,
+          tieBreakerOrder: true,
+          intermediateTieBreakerOrder: true,
+          yellowCardThresholds: true,
+          yellowCardRepeatFrom: true,
+          indirectRedBanRounds: true,
+          directRedMinRounds: true,
+          directRedMaxRounds: true,
+          directRedDefaultRounds: true,
+          minMatchSheetPlayers: true,
+          maxMatchSheetStarters: true,
+          seasonTeams: {
+            select: {
+              team: {
+                select: { id: true, name: true, shortName: true },
+              },
+            },
+          },
+          fixtures: {
+            select: {
+              id: true,
+              roundNumber: true,
+              homeTeamId: true,
+              awayTeamId: true,
+              homeGoals: true,
+              awayGoals: true,
+              status: true,
+              isBye: true,
+              playedAt: true,
+              scheduledAt: true,
             },
           },
         },
-        fixtures: {
-          select: {
-            id: true,
-            roundNumber: true,
-            homeTeamId: true,
-            awayTeamId: true,
-            homeGoals: true,
-            awayGoals: true,
-            status: true,
-            isBye: true,
-            playedAt: true,
-            scheduledAt: true,
-          },
-        },
-      },
+      });
+
+      if (!season) return null;
+
+      return {
+        seasonId: season.id,
+        status: season.status,
+        rules: extractSeasonRules(season),
+        teams: season.seasonTeams.map((st) => ({
+          id: st.team.id,
+          name: st.team.name,
+          shortName: st.team.shortName,
+        })),
+        fixtures: season.fixtures.map((f) => ({
+          id: f.id,
+          roundNumber: f.roundNumber,
+          homeTeamId: f.homeTeamId,
+          awayTeamId: f.awayTeamId,
+          homeGoals: f.homeGoals,
+          awayGoals: f.awayGoals,
+          status: f.status,
+          isBye: f.isBye,
+          playedAt: f.playedAt?.toISOString() ?? null,
+          scheduledAt: f.scheduledAt.toISOString(),
+        })),
+      };
     });
-
-    if (!season) return null;
-
-    return {
-      seasonId: season.id,
-      status: season.status,
-      rules: extractSeasonRules(season),
-      teams: season.seasonTeams.map((st) => ({
-        id: st.team.id,
-        name: st.team.name,
-        shortName: st.team.shortName,
-      })),
-      fixtures: season.fixtures.map((f) => ({
-        id: f.id,
-        roundNumber: f.roundNumber,
-        homeTeamId: f.homeTeamId,
-        awayTeamId: f.awayTeamId,
-        homeGoals: f.homeGoals,
-        awayGoals: f.awayGoals,
-        status: f.status,
-        isBye: f.isBye,
-        playedAt: f.playedAt?.toISOString() ?? null,
-        scheduledAt: f.scheduledAt.toISOString(),
-      })),
-    };
   },
 };
 

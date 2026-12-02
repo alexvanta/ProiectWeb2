@@ -23,12 +23,21 @@ export default async function TeamProfilePage({
 }) {
   const { id } = await params;
   const { season } = await searchParams;
-  const { current } = await resolveSeason(season);
-
-  const team = await prisma.team.findFirst({
-    where: { OR: [{ slug: id }, { id }] },
-    include: { homePitch: true },
-  });
+  const [{ current }, team] = await Promise.all([
+    resolveSeason(season),
+    prisma.team.findFirst({
+      where: { OR: [{ slug: id }, { id }] },
+      select: {
+        id: true,
+        name: true,
+        shortName: true,
+        slug: true,
+        crestColorA: true,
+        crestColorB: true,
+        homePitch: { select: { name: true, city: true } },
+      },
+    }),
+  ]);
 
   if (!team || !current) notFound();
 
@@ -36,10 +45,20 @@ export default async function TeamProfilePage({
     getSeasonStandings(current.id),
     prisma.playerSeasonRegistration.findMany({
       where: { seasonId: current.id, teamId: team.id, leftAt: null },
-      include: {
+      select: {
+        id: true,
+        playerId: true,
+        shirtNumber: true,
+        isCaptain: true,
         player: {
-          include: {
-            suspensions: { where: { remainingRounds: { gt: 0 } } },
+          select: {
+            fullName: true,
+            slug: true,
+            position: true,
+            suspensions: {
+              where: { remainingRounds: { gt: 0 } },
+              select: { remainingRounds: true },
+            },
           },
         },
       },
@@ -50,7 +69,12 @@ export default async function TeamProfilePage({
         seasonId: current.id,
         OR: [{ homeTeamId: team.id }, { awayTeamId: team.id }],
       },
-      include: {
+      select: {
+        id: true,
+        roundNumber: true,
+        status: true,
+        homeGoals: true,
+        awayGoals: true,
         homeTeam: {
           select: { id: true, name: true, shortName: true, slug: true, crestColorA: true, crestColorB: true },
         },
@@ -66,10 +90,11 @@ export default async function TeamProfilePage({
         fixture: { seasonId: current.id, status: "PLAYED" },
         isAnnulled: false,
       },
+      select: { playerId: true, type: true },
     }),
     prisma.seasonTeam.findMany({
       where: { seasonId: current.id },
-      include: {
+      select: {
         team: {
           select: {
             id: true,

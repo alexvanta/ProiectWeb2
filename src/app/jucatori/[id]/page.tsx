@@ -15,13 +15,19 @@ export default async function PlayerProfilePage({
 
   const player = await prisma.player.findFirst({
     where: { OR: [{ slug: id }, { id }] },
-    include: {
+    select: {
+      fullName: true,
+      position: true,
+      birthYear: true,
       registrations: {
-        include: {
-          season: { select: { id: true, name: true, slug: true, status: true } },
+        select: {
+          id: true,
+          shirtNumber: true,
+          isCaptain: true,
+          leftAt: true,
+          season: { select: { name: true } },
           team: {
             select: {
-              id: true,
               name: true,
               shortName: true,
               slug: true,
@@ -34,12 +40,15 @@ export default async function PlayerProfilePage({
       },
       matchEvents: {
         where: { isAnnulled: false },
-        include: {
-          fixture: { select: { seasonId: true, roundNumber: true } },
-        },
+        select: { type: true },
       },
       suspensions: {
-        include: {
+        select: {
+          id: true,
+          reason: true,
+          remainingRounds: true,
+          carryOverToNextSeason: true,
+          notes: true,
           originSeason: { select: { name: true } },
         },
         orderBy: { createdAt: "desc" },

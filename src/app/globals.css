@@ -2810,6 +2810,18 @@ table.roster tbody tr:hover {
   }
 }
 
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.skeleton-bar {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  animation: skeletonPulse 1.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

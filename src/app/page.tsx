@@ -13,8 +13,8 @@ const REASON_LABELS: Record<string, string> = {
   COMMITTEE_DECISION: "Decizie Comisie de Disciplină",
 };
 
-function formatMatchDate(d: Date): string {
-  return d.toLocaleString("ro-RO", {
+function formatMatchDate(d: Date | string): string {
+  return new Date(d).toLocaleString("ro-RO", {
     weekday: "short",
     day: "2-digit",
     month: "short",
@@ -23,8 +23,8 @@ function formatMatchDate(d: Date): string {
   });
 }
 
-function formatTime(d: Date): string {
-  return d.toLocaleTimeString("ro-RO", {
+function formatTime(d: Date | string): string {
+  return new Date(d).toLocaleTimeString("ro-RO", {
     hour: "2-digit",
     minute: "2-digit",
   });

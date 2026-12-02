@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { handleApiError } from "@/server/auth/rbac";
-import { seasonCache } from "@/server/cache/seasonCache";
+import { cachedBySeason, seasonCache } from "@/server/cache/seasonCache";
 import type { FixtureStatus } from "@prisma/client";
 
 export async function GET(
@@ -18,29 +18,38 @@ export async function GET(
 
     const cacheKey = `fixtures:${round ?? "all"}:${teamId ?? "all"}:${pitchId ?? "all"}:${status ?? "all"}`;
 
-    const fixtures = await seasonCache.getOrCompute(seasonId, cacheKey, async () => {
-      return prisma.fixture.findMany({
-        where: {
-          seasonId,
-          ...(round ? { roundNumber: Number(round) } : {}),
-          ...(teamId
-            ? { OR: [{ homeTeamId: teamId }, { awayTeamId: teamId }] }
-            : {}),
-          ...(pitchId ? { pitchId } : {}),
-          ...(status ? { status } : {}),
-        },
-        include: {
-          homeTeam: {
-            select: { id: true, name: true, shortName: true, slug: true, crestColorA: true, crestColorB: true },
+    const fixtures = await seasonCache.getOrCompute(seasonId, cacheKey, () =>
+      cachedBySeason(seasonId, [cacheKey], () =>
+        prisma.fixture.findMany({
+          where: {
+            seasonId,
+            ...(round ? { roundNumber: Number(round) } : {}),
+            ...(teamId
+              ? { OR: [{ homeTeamId: teamId }, { awayTeamId: teamId }] }
+              : {}),
+            ...(pitchId ? { pitchId } : {}),
+            ...(status ? { status } : {}),
           },
-          awayTeam: {
-            select: { id: true, name: true, shortName: true, slug: true, crestColorA: true, crestColorB: true },
+          select: {
+            id: true,
+            roundNumber: true,
+            leg: true,
+            scheduledAt: true,
+            status: true,
+            homeGoals: true,
+            awayGoals: true,
+            homeTeam: {
+              select: { id: true, name: true, shortName: true, slug: true, crestColorA: true, crestColorB: true },
+            },
+            awayTeam: {
+              select: { id: true, name: true, shortName: true, slug: true, crestColorA: true, crestColorB: true },
+            },
+            pitch: { select: { id: true, name: true, city: true } },
           },
-          pitch: { select: { id: true, name: true, city: true } },
-        },
-        orderBy: [{ roundNumber: "asc" }, { scheduledAt: "asc" }],
-      });
-    });
+          orderBy: [{ roundNumber: "asc" }, { scheduledAt: "asc" }],
+        }),
+      ),
+    );
 
     return NextResponse.json({ fixtures });
   } catch (err) {

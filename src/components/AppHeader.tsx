@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Bell, LogOut, Moon, Shield, Sun } from "lucide-react";
 import type { SeasonOption } from "@/server/queries/publicQueries";
 import type { SessionUser } from "@/server/auth/session";
@@ -27,6 +27,7 @@ export function AppHeader({ seasons, user, unreadCount }: AppHeaderProps) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [iconRotation, setIconRotation] = useState(0);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [isNavigating, startTransition] = useTransition();
   const [logoFailed, setLogoFailed] = useState(false);
   const logoRef = useRef<HTMLImageElement | null>(null);
 
@@ -69,7 +70,9 @@ export function AppHeader({ seasons, user, unreadCount }: AppHeaderProps) {
       pathname === "/" || pathname === "/program" || pathname === "/statistici"
         ? pathname
         : "/";
-    router.push(`${targetPath}?${params.toString()}`);
+    startTransition(() => {
+      router.push(`${targetPath}?${params.toString()}`);
+    });
   };
 
   const handleLogout = async () => {
@@ -157,6 +160,7 @@ export function AppHeader({ seasons, user, unreadCount }: AppHeaderProps) {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={true}
               className={`nav-link${item.active ? " active" : ""}`}
               aria-current={item.active ? "page" : undefined}
             >
@@ -167,7 +171,7 @@ export function AppHeader({ seasons, user, unreadCount }: AppHeaderProps) {
 
         <div className="header-actions">
           {seasons.length > 0 ? (
-            <div className="season-select-wrap">
+            <div className="season-select-wrap" aria-busy={isNavigating}>
               {isSelectedSeasonActive ? (
                 <span className="ping-indicator ping-indicator-live" aria-hidden="true">
                   <span className="ping-ring animate-ping" />
@@ -178,6 +182,8 @@ export function AppHeader({ seasons, user, unreadCount }: AppHeaderProps) {
                 aria-label="Selectează sezon"
                 className="select-control"
                 value={selectedSeason}
+                disabled={isNavigating}
+                style={{ opacity: isNavigating ? 0.65 : 1 }}
                 onChange={(e) => handleSeasonChange(e.target.value)}
               >
                 {seasons.map((s) => (

@@ -1,5 +1,4 @@
-import { prisma } from "@/lib/prisma";
-import { resolveSeason } from "@/server/queries/publicQueries";
+import { getProgramPageData, resolveSeason } from "@/server/queries/publicQueries";
 import { FixturesClient } from "@/components/FixturesClient";
 
 export const dynamic = "force-dynamic";
@@ -22,63 +21,15 @@ export default async function ProgramPage({
     );
   }
 
-  const [fixtures, seasonTeams, pitches] = await Promise.all([
-    prisma.fixture.findMany({
-      where: { seasonId: current.id },
-      include: {
-        homeTeam: {
-          select: {
-            id: true,
-            name: true,
-            shortName: true,
-            slug: true,
-            crestColorA: true,
-            crestColorB: true,
-          },
-        },
-        awayTeam: {
-          select: {
-            id: true,
-            name: true,
-            shortName: true,
-            slug: true,
-            crestColorA: true,
-            crestColorB: true,
-          },
-        },
-        pitch: { select: { id: true, name: true } },
-      },
-      orderBy: [{ roundNumber: "asc" }, { scheduledAt: "asc" }],
-    }),
-    prisma.seasonTeam.findMany({
-      where: { seasonId: current.id },
-      include: { team: { select: { id: true, name: true } } },
-      orderBy: { team: { name: "asc" } },
-    }),
-    prisma.pitch.findMany({
-      select: { id: true, name: true },
-      orderBy: { name: "asc" },
-    }),
-  ]);
+  const { fixtures, teams, pitches } = await getProgramPageData(current.id);
 
   return (
     <main className="container">
       <FixturesClient
         seasonId={current.id}
         seasonName={current.name}
-        fixtures={fixtures.map((f) => ({
-          id: f.id,
-          roundNumber: f.roundNumber,
-          leg: f.leg,
-          scheduledAt: f.scheduledAt.toISOString(),
-          status: f.status,
-          homeGoals: f.homeGoals,
-          awayGoals: f.awayGoals,
-          homeTeam: f.homeTeam,
-          awayTeam: f.awayTeam,
-          pitch: f.pitch,
-        }))}
-        teams={seasonTeams.map((st) => st.team)}
+        fixtures={fixtures}
+        teams={teams}
         pitches={pitches}
         initialRound={round ?? ""}
       />

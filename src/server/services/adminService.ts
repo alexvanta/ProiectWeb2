@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { generateRoundRobinSchedule } from "@/domain/scheduler";
 import { hashPassword } from "@/lib/password";
 import { DomainValidationError } from "@/server/auth/rbac";
-import { seasonCache } from "@/server/cache/seasonCache";
+import { revalidateAllSeasons, seasonCache } from "@/server/cache/seasonCache";
 import type { SeasonStatus, UserRole } from "@prisma/client";
 
 export async function createAdminSeason(input: {
@@ -22,7 +22,7 @@ export async function createAdminSeason(input: {
     throw new DomainValidationError(404, "Liga principală nu este configurată.");
   }
 
-  return prisma.season.create({
+  const created = await prisma.season.create({
     data: {
       leagueId: league.id,
       name: input.name,
@@ -41,6 +41,9 @@ export async function createAdminSeason(input: {
     },
     include: { seasonTeams: true },
   });
+
+  revalidateAllSeasons();
+  return created;
 }
 
 export async function createAdminTeam(input: {
@@ -88,7 +91,7 @@ export async function createPlayerTransfer(input: {
     },
   });
 
-  return prisma.$transaction(async (tx) => {
+  const registration = await prisma.$transaction(async (tx) => {
     if (existing && existing.teamId !== input.toTeamId) {
       await tx.playerSeasonRegistration.update({
         where: { id: existing.id },
@@ -118,6 +121,9 @@ export async function createPlayerTransfer(input: {
       },
     });
   });
+
+  seasonCache.invalidateSeason(input.seasonId);
+  return registration;
 }
 
 export async function createAdminPitch(input: {
@@ -147,24 +153,41 @@ export async function generateOrCommitSeasonSchedule(input: {
   daysBetweenRounds?: number;
   confirm: boolean;
 }) {
-  const season = await prisma.season.findUnique({
-    where: { id: input.seasonId },
-    include: {
-      seasonTeams: {
-        include: {
-          team: { include: { homePitch: true } },
+  const [season, pitches] = await Promise.all([
+    prisma.season.findUnique({
+      where: { id: input.seasonId },
+      select: {
+        id: true,
+        matchDurationMinutes: true,
+        seasonTeams: {
+          select: {
+            team: {
+              select: {
+                id: true,
+                name: true,
+                homePitchId: true,
+                homePitch: { select: { sharedGroup: true } },
+              },
+            },
+          },
         },
       },
-    },
-  });
+    }),
+    prisma.pitch.findMany({
+      select: {
+        id: true,
+        name: true,
+        sharedGroup: true,
+        availabilities: {
+          select: { dayOfWeek: true, startTime: true, endTime: true },
+        },
+      },
+    }),
+  ]);
 
   if (!season) {
     throw new DomainValidationError(404, "Sezonul solicitat nu a fost găsit.");
   }
-
-  const pitches = await prisma.pitch.findMany({
-    include: { availabilities: true },
-  });
 
   const schedule = generateRoundRobinSchedule(
     season.seasonTeams.map((st) => ({

@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
 import {
-  getSeasonTopScorers,
+  getStatisticsPageData,
   resolveSeason,
 } from "@/server/queries/publicQueries";
 import { TeamCrest } from "@/components/TeamCrest";
@@ -34,41 +33,7 @@ export default async function StatisticsPage({
     );
   }
 
-  const [scorers, activeSuspensions] = await Promise.all([
-    getSeasonTopScorers(current.id),
-    prisma.suspension.findMany({
-      where: { originSeasonId: current.id, remainingRounds: { gt: 0 } },
-      include: {
-        player: {
-          include: {
-            registrations: {
-              where: { seasonId: current.id },
-              include: {
-                team: {
-                  select: {
-                    name: true,
-                    shortName: true,
-                    slug: true,
-                    crestColorA: true,
-                    crestColorB: true,
-                  },
-                },
-              },
-              take: 1,
-            },
-          },
-        },
-        originSeason: { select: { name: true } },
-      },
-      orderBy: [{ remainingRounds: "desc" }, { createdAt: "desc" }],
-    }),
-  ]);
-
-  const topScorers = scorers.filter((s) => s.goals > 0).slice(0, 20);
-  const topCards = [...scorers]
-    .filter((s) => s.yellowCards > 0 || s.redCards > 0)
-    .sort((a, b) => b.redCards - a.redCards || b.yellowCards - a.yellowCards)
-    .slice(0, 20);
+  const { topScorers, topCards, activeSuspensions } = await getStatisticsPageData(current.id);
 
   return (
     <main className="container">

@@ -1,3 +1,5 @@
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
+
 interface CacheBucket {
   entries: Map<string, unknown>;
   version: number;
@@ -9,8 +11,84 @@ export interface CacheStats {
   invalidations: number;
 }
 
+export const SEASONS_CACHE_TAG = "seasons";
+
+export function seasonCacheTag(seasonId: string): string {
+  return `season-${seasonId}`;
+}
+
+function safeRevalidateTag(tag: string): void {
+  if (process.env.VITEST) return;
+  try {
+    revalidateTag(tag);
+  } catch {
+    // Outside a Next.js request context (e.g. CLI scripts / unit tests)
+  }
+}
+
+function safeRevalidateLayout(): void {
+  if (process.env.VITEST) return;
+  try {
+    revalidatePath("/", "layout");
+  } catch {
+    // Outside a Next.js request context (e.g. CLI scripts / unit tests)
+  }
+}
+
 /**
- * Per-season server-side in-memory cache without Redis (D-004).
+ * Persistent Next.js Data Cache (Vercel-compatible) tagged per season (D-004, D-007).
+ * Falls back directly to `loader()` in Vitest or outside Next.js incremental cache.
+ */
+export async function cachedBySeason<T>(
+  seasonId: string,
+  keyParts: string[],
+  loader: () => Promise<T>,
+  revalidateSeconds = 60,
+): Promise<T> {
+  if (process.env.VITEST) {
+    return loader();
+  }
+  try {
+    const fn = unstable_cache(loader, ["p19", seasonId, ...keyParts], {
+      revalidate: revalidateSeconds,
+      tags: [seasonCacheTag(seasonId), SEASONS_CACHE_TAG],
+    });
+    return await fn();
+  } catch {
+    return loader();
+  }
+}
+
+/**
+ * Persistent Next.js Data Cache for season metadata (e.g. season switcher list).
+ */
+export async function cachedSeasons<T>(
+  keyParts: string[],
+  loader: () => Promise<T>,
+  revalidateSeconds = 120,
+): Promise<T> {
+  if (process.env.VITEST) {
+    return loader();
+  }
+  try {
+    const fn = unstable_cache(loader, ["p19", "seasons", ...keyParts], {
+      revalidate: revalidateSeconds,
+      tags: [SEASONS_CACHE_TAG],
+    });
+    return await fn();
+  } catch {
+    return loader();
+  }
+}
+
+export function revalidateAllSeasons(): void {
+  safeRevalidateTag(SEASONS_CACHE_TAG);
+  safeRevalidateLayout();
+}
+
+/**
+ * Per-season server-side in-memory cache without Redis (D-004),
+ * synchronized with Next.js tagged cache invalidation for Vercel production.
  * Deterministically invalidated on every result entry, correction, or reschedule.
  */
 export class SeasonCacheStore {
@@ -53,6 +131,9 @@ export class SeasonCacheStore {
       version: (existing?.version ?? 0) + 1,
     });
     this.stats.invalidations += 1;
+    safeRevalidateTag(seasonCacheTag(seasonId));
+    safeRevalidateTag(SEASONS_CACHE_TAG);
+    safeRevalidateLayout();
   }
 
   getStats(): CacheStats {
