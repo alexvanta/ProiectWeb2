@@ -66,13 +66,13 @@
 | Deploy Live URL | `OK` | Deploy live pe Vercel + Neon: https://p19-liga-amatori.vercel.app/ (plus rulare locală via Docker Compose în `README.md`) |
 | Minim 8 decizii `approved` în `docs/agents/DECISIONS.md` | `OK` | 9 decizii `approved` (`D-001`–`D-009`) în `docs/agents/DECISIONS.md`, validate cu `python3 docs/agents/tools/ledger-lint.py` → `✓ ledger ok` |
 | Minim 10 intrări în `AI_LOG.md` în formatul cerut | `OK` | 12 intrări cronologice în `AI_LOG.md` în formatul `Unealta / Ce am cerut / Ce am primit / Ce am făcut cu ea`, corelate cu `git log` |
-| Istoric Git (>= 25 commit-uri, >= 8 zile distincte) | `PARTIAL` | 25 commit-uri (inclusiv predarea curentă) pe 6 zile distincte (fără fișiere `.env` sau secrete în istoric) |
+| Istoric Git (>= 25 commit-uri, >= 8 zile distincte) | `PARTIAL` | 27 commit-uri (inclusiv actualizarea curentă) pe 7 zile distincte (fără fișiere `.env` sau secrete în istoric; rămâne `PARTIAL` până la ziua 8) |
 
 ---
 
 ## Ce nu am terminat și de ce
 
-1. **Zile distincte în istoricul Git (`PARTIAL` în tabelul DoD):** 6 zile distincte până la acest commit (pragul de 25+ commit-uri este atins), toate funcționalitățile P19 și deploy-ul live fiind finalizate.
+1. **Zile distincte în istoricul Git (`PARTIAL` în tabelul DoD):** 7 zile distincte până la acest commit (pragul de 25+ commit-uri este atins — 27 commit-uri), urmând să fie atins și pragul de 8 zile distincte la următoarea zi de lucru; toate funcționalitățile P19 și deploy-ul live sunt finalizate.
 
 ---
 

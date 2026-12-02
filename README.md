@@ -2,6 +2,7 @@
 
 Platformă web pentru competiția **SuperLiga României — sezon regular** (o singură ligă, mai multe sezoane, regulament oficial extras din ROAF FRF 2018 și Regulamentul Disciplinar FRF 2017): sezoane, echipe (16 echipe, 30 etape tur–retur), jucători cu transferuri între sezoane, terenuri cu disponibilitate, generare program tur–retur cu constrângeri (configurabil și pentru număr impar cu `bye`), introducere și corecție rezultate cu istoric, clasament live cu lanț de departajare configurabil, suspendări automate/disciplinare cu validare pe server la foaia de meci și alertare la modificări retroactive, statistici, export iCal per echipă și notificări in-app la reprogramare.
 
+- **Live URL:** https://p19-liga-amatori.vercel.app/ (Vercel + Neon PostgreSQL)
 - **Limbă UI:** română (Light + Dark mode, responsive)
 - **Limbă cod & ledger:** engleză (`AGENTS.md`, `docs/agents/`)
 
@@ -138,6 +139,13 @@ python3 docs/agents/tools/ledger-lint.py
 npx playwright install chromium
 npm run test:e2e
 ```
+
+---
+
+## Ce e gata și ce nu
+
+- **Gata:** toate cele 10 ecrane UI Light/Dark în română, motorul pur `src/domain/` (generator tur–retur par/impar cu `bye` și constrângeri de teren/zi/stadion comun, clasament ROAF Art. 27 cu departajare la 3+ echipe și circularitate `A>B>C>A`, suspendări RD FRF pe etape jucate cu reportare și alerte retroactive, export iCal `.ics`), autentificare HTTP-only + RBAC pe server (5 roluri), respingere pe server (`422`) a jucătorilor suspendați la foaia de meci, corecții auditate `before`/`after` + cache per sezon fără Redis, notificări in-app, 30 teste Vitest + suite Playwright E2E, documentație API (`API.md` / `C-001`), CI GitHub Actions și deploy live la https://p19-liga-amatori.vercel.app/.
+- **În afara scope-ului (neimplementat intenționat):** grupe/play-off, plăți/amenzi, notificări externe (SMTP/SMS/push), aplicație mobilă nativă, OAuth terț, live ticker WebSockets, multi-tenant și forfait automat 3–0 la suspendări retroactive (vezi *Ce NU intră în proiect* și [SUBMISSION.md](SUBMISSION.md)).
 
 ---
 
