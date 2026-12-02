@@ -642,17 +642,11 @@ export function StandingsPanel({
           style={{ animationDelay: "120ms" }}
         >
           <div className="tiebreak-head">
-            <h3 className="tiebreak-title">
-              Departajare activă · ROAF Art. 27 ({d3Groups.length}{" "}
-              {d3Groups.length === 1 ? "grup" : "grupuri"} la egalitate)
-            </h3>
+            <h3 className="tiebreak-title">Departajare activă</h3>
             <span className="demo-pill">
               {standings.mode === "final" ? "Clasament final (H2H)" : "Clasament intermediar"}
             </span>
           </div>
-          <p className="tiebreak-desc">
-            Treci cu mouse-ul pe un rând pentru a evidenția echipele implicate sau fă click pentru a merge direct la echipă în clasament.
-          </p>
 
           <div style={{ display: "grid", gap: "var(--space-3)" }}>
             {d3Groups.map((g) => {
