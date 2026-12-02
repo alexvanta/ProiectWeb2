@@ -65,14 +65,14 @@
 | CI automat GitHub Actions | `OK` | `.github/workflows/ci.yml` (`npm ci`, `prisma generate`, `ledger-lint`, `typecheck`, `lint`, `test`, `build`) |
 | Deploy Live URL | `OK` | Deploy live pe Vercel + Neon: https://p19-liga-amatori.vercel.app/ (plus rulare locală via Docker Compose în `README.md`) |
 | Minim 8 decizii `approved` în `docs/agents/DECISIONS.md` | `OK` | 9 decizii `approved` (`D-001`–`D-009`) în `docs/agents/DECISIONS.md`, validate cu `python3 docs/agents/tools/ledger-lint.py` → `✓ ledger ok` |
-| Minim 10 intrări în `AI_LOG.md` în formatul cerut | `OK` | 12 intrări cronologice în `AI_LOG.md` în formatul `Unealta / Ce am cerut / Ce am primit / Ce am făcut cu ea`, corelate cu `git log` |
-| Istoric Git (>= 25 commit-uri, >= 8 zile distincte) | `PARTIAL` | 27 commit-uri (inclusiv actualizarea curentă) pe 7 zile distincte (fără fișiere `.env` sau secrete în istoric; rămâne `PARTIAL` până la ziua 8) |
+| Minim 10 intrări în `AI_LOG.md` în formatul cerut | `OK` | 13 intrări cronologice în `AI_LOG.md` în formatul `Unealta / Ce am cerut / Ce am primit / Ce am făcut cu ea`, corelate cu `git log` |
+| Istoric Git (>= 25 commit-uri, >= 8 zile distincte) | `OK` | 33 commit-uri (inclusiv actualizarea curentă) pe 8 zile distincte (`2026-11-19` – `2026-12-03`), fără fișiere `.env` sau secrete în istoric |
 
 ---
 
 ## Ce nu am terminat și de ce
 
-1. **Zile distincte în istoricul Git (`PARTIAL` în tabelul DoD):** 7 zile distincte până la acest commit (pragul de 25+ commit-uri este atins — 27 commit-uri), urmând să fie atins și pragul de 8 zile distincte la următoarea zi de lucru; toate funcționalitățile P19 și deploy-ul live sunt finalizate.
+Toate cerințele din Definition of Done (funcționalități P19, motor pur `src/domain/`, teste automate Vitest + E2E Playwright, documentație API/ledger, CI GitHub Actions, deploy live Vercel + Neon și istoricul Git pe 8 zile distincte cu 33 commit-uri) sunt finalizate, fără restanțe.
 
 ---
 
