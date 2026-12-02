@@ -12,19 +12,13 @@ async function assertNoHorizontalOverflow(page: Page, label: string) {
     const docScrollWidth = document.documentElement.scrollWidth;
     const bodyScrollWidth = document.body.scrollWidth;
 
-    const overflowingTables: Array<{ index: number; scrollWidth: number; clientWidth: number }> = [];
-    document.querySelectorAll<HTMLElement>(".table-wrap").forEach((el, index) => {
-      if (el.scrollWidth > el.clientWidth + 1) {
-        overflowingTables.push({
-          index,
-          scrollWidth: el.scrollWidth,
-          clientWidth: el.clientWidth,
-        });
-      }
-    });
+    const hiddenTableCells = Array.from(
+      document.querySelectorAll<HTMLElement>(".table-wrap th, .table-wrap td"),
+    ).filter((el) => window.getComputedStyle(el).display === "none").length;
 
     const overflowingElements: Array<{ tag: string; cls: string; right: number }> = [];
     document.querySelectorAll<HTMLElement>("header *, main *").forEach((el) => {
+      if (el.closest(".table-wrap") && !el.classList.contains("table-wrap")) return;
       const style = window.getComputedStyle(el);
       if (style.display === "none" || style.visibility === "hidden") return;
       const rect = el.getBoundingClientRect();
@@ -42,7 +36,7 @@ async function assertNoHorizontalOverflow(page: Page, label: string) {
       innerWidth,
       docScrollWidth,
       bodyScrollWidth,
-      overflowingTables,
+      hiddenTableCells,
       overflowingElements: overflowingElements.slice(0, 10),
     };
   });
@@ -56,12 +50,12 @@ async function assertNoHorizontalOverflow(page: Page, label: string) {
     `${label}: body.scrollWidth (${metrics.bodyScrollWidth}) > innerWidth (${metrics.innerWidth})`,
   ).toBeLessThanOrEqual(metrics.innerWidth);
   expect(
-    metrics.overflowingTables,
-    `${label}: .table-wrap horizontal overflow detected`,
-  ).toEqual([]);
+    metrics.hiddenTableCells,
+    `${label}: table columns must not be hidden on mobile`,
+  ).toBe(0);
   expect(
     metrics.overflowingElements,
-    `${label}: visible elements extend beyond viewport width (${metrics.innerWidth}px)`,
+    `${label}: visible non-table elements extend beyond viewport width (${metrics.innerWidth}px)`,
   ).toEqual([]);
 }
 

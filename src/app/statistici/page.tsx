@@ -97,9 +97,9 @@ export default async function StatisticsPage({
               <thead>
                 <tr>
                   <th scope="col">Jucător</th>
-                  <th scope="col">Echipă</th>
-                  <th scope="col" className="col-hide-xs">Motiv</th>
-                  <th scope="col" className="col-hide-sm">Origine</th>
+                  <th scope="col">Echipă curentă</th>
+                  <th scope="col">Motiv</th>
+                  <th scope="col">Origine</th>
                   <th scope="col" className="col-num">Status</th>
                 </tr>
               </thead>
@@ -123,7 +123,6 @@ export default async function StatisticsPage({
                           >
                             {s.player.fullName}
                           </Link>
-                          <span className="mobile-only-sub">{reasonLabel}</span>
                         </td>
                         <td>
                           {team ? (
@@ -141,8 +140,8 @@ export default async function StatisticsPage({
                             "—"
                           )}
                         </td>
-                        <td className="col-hide-xs">{reasonLabel}</td>
-                        <td className="col-hide-sm" style={{ color: "var(--text-muted)", fontSize: "12px" }}>
+                        <td>{reasonLabel}</td>
+                        <td style={{ color: "var(--text-muted)", fontSize: "12px" }}>
                           {s.originSeason.name}
                           {s.originSeasonId !== current.id ? " (Reportată)" : ""}
                         </td>

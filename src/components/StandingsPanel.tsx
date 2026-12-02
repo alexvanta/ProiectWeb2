@@ -545,7 +545,7 @@ export function StandingsPanel({
                     <th scope="col" className="col-pos">#</th>
                     <th scope="col" className="col-player">Jucător</th>
                     <th scope="col" style={{ textAlign: "left" }}>Echipă</th>
-                    <th scope="col" className="col-hide-xs" style={{ textAlign: "right" }}>Cartonașe</th>
+                    <th scope="col" style={{ textAlign: "right" }}>Cartonașe</th>
                     <th scope="col" className="col-goals">Goluri</th>
                   </tr>
                 </thead>
@@ -599,7 +599,7 @@ export function StandingsPanel({
                               <span className="team-name">{sc.teamName}</span>
                             </Link>
                           </td>
-                          <td className="col-hide-xs" style={{ textAlign: "right" }}>
+                          <td style={{ textAlign: "right" }}>
                             <span style={{ display: "inline-flex", gap: "6px" }}>
                               {sc.yellowCards > 0 ? <CardCountBadge type="yellow" count={sc.yellowCards} /> : null}
                               {sc.redCards > 0 ? <CardCountBadge type="red" count={sc.redCards} /> : null}

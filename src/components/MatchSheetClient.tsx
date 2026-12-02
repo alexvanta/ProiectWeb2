@@ -174,10 +174,10 @@ export function MatchSheetClient({
           <table className="data-table">
             <thead>
               <tr>
-                <th scope="col" className="col-center col-hide-xs" style={{ width: "48px" }}>Nr.</th>
+                <th scope="col" className="col-center" style={{ width: "48px" }}>Nr.</th>
                 <th scope="col">Jucător</th>
-                <th scope="col" className="col-hide-sm">Post</th>
-                <th scope="col" className="col-hide-xs">Eligibilitate</th>
+                <th scope="col">Post</th>
+                <th scope="col">Eligibilitate</th>
                 <th scope="col" className="col-num">Rol pe foaie</th>
               </tr>
             </thead>
@@ -193,25 +193,12 @@ export function MatchSheetClient({
                       opacity: isSuspended ? 0.88 : 1,
                     }}
                   >
-                    <td className="col-center col-hide-xs">
+                    <td className="col-center">
                       <span className="jersey-num tabular">{p.shirtNumber ?? "—"}</span>
                     </td>
-                    <td style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-                      {p.shirtNumber ? (
-                        <span
-                          className="mobile-only-inline tabular"
-                          style={{ color: "var(--text-muted)", marginRight: "5px" }}
-                        >
-                          #{p.shirtNumber}
-                        </span>
-                      ) : null}
-                      {p.fullName}
-                      <span className="mobile-only-sub">
-                        <EligibilityBadge suspendedRounds={p.suspendedRounds} />
-                      </span>
-                    </td>
-                    <td className="col-hide-sm">{p.position}</td>
-                    <td className="col-hide-xs">
+                    <td style={{ fontWeight: 600, color: "var(--text-primary)" }}>{p.fullName}</td>
+                    <td>{p.position}</td>
+                    <td>
                       <EligibilityBadge suspendedRounds={p.suspendedRounds} />
                     </td>
                     <td className="col-num">

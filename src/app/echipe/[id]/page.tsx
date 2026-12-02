@@ -161,11 +161,11 @@ export default async function TeamProfilePage({
               <table className="data-table">
                 <thead>
                   <tr>
-                    <th scope="col" className="col-center col-hide-xs" style={{ width: "48px" }}>#</th>
+                    <th scope="col" className="col-center" style={{ width: "48px" }}>#</th>
                     <th scope="col">Jucător</th>
-                    <th scope="col" className="col-hide-sm">Post</th>
+                    <th scope="col">Post</th>
                     <th scope="col" className="col-num">Goluri</th>
-                    <th scope="col" className="col-center col-hide-sm">Cartonașe</th>
+                    <th scope="col" className="col-center">Cartonașe</th>
                     <th scope="col" className="col-num">Eligibilitate</th>
                   </tr>
                 </thead>
@@ -178,18 +178,10 @@ export default async function TeamProfilePage({
                     );
                     return (
                       <tr key={reg.id}>
-                        <td className="col-center col-hide-xs">
+                        <td className="col-center">
                           <span className="jersey-num tabular">{reg.shirtNumber ?? "—"}</span>
                         </td>
                         <td>
-                          {reg.shirtNumber ? (
-                            <span
-                              className="mobile-only-inline tabular"
-                              style={{ color: "var(--text-muted)", marginRight: "5px", fontWeight: 600 }}
-                            >
-                              #{reg.shirtNumber}
-                            </span>
-                          ) : null}
                           <Link
                             href={`/jucatori/${reg.player.slug}`}
                             style={{ fontWeight: 600, color: "var(--text-primary)" }}
@@ -198,11 +190,11 @@ export default async function TeamProfilePage({
                           </Link>
                           {reg.isCaptain ? <span className="captain-tag">C</span> : null}
                         </td>
-                        <td className="col-hide-sm">{reg.player.position}</td>
+                        <td>{reg.player.position}</td>
                         <td className="col-num tabular" style={{ fontWeight: 600, color: "var(--text-primary)" }}>
                           {st.goals}
                         </td>
-                        <td className="col-center col-hide-sm">
+                        <td className="col-center">
                           <span style={{ display: "inline-flex", gap: "6px" }}>
                             {st.yellows > 0 ? <CardCountBadge type="yellow" count={st.yellows} /> : null}
                             {st.reds > 0 ? <CardCountBadge type="red" count={st.reds} /> : null}
@@ -237,7 +229,7 @@ export default async function TeamProfilePage({
                     <th scope="col">Etapă</th>
                     <th scope="col">Meci</th>
                     <th scope="col" className="col-center">Scor</th>
-                    <th scope="col" className="col-num col-hide-xs">Status</th>
+                    <th scope="col" className="col-num">Status</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -249,8 +241,7 @@ export default async function TeamProfilePage({
                     return (
                       <tr key={fx.id}>
                         <td className="tabular" style={{ fontWeight: 600, color: "var(--text-primary)", whiteSpace: "nowrap" }}>
-                          <span className="desktop-only-inline">Etapa {fx.roundNumber}</span>
-                          <span className="mobile-only-inline">Et. {fx.roundNumber}</span>
+                          Etapa {fx.roundNumber}
                         </td>
                         <td>
                           <Link
@@ -282,7 +273,7 @@ export default async function TeamProfilePage({
                             {isPlayed ? `${fx.homeGoals} – ${fx.awayGoals}` : "vs"}
                           </span>
                         </td>
-                        <td className="col-num col-hide-xs">
+                        <td className="col-num">
                           <FixtureStatusBadge status={fx.status} />
                         </td>
                       </tr>

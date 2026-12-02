@@ -393,18 +393,15 @@ export function AdminPanelClient({
                 <thead>
                   <tr>
                     <th scope="col">Nume</th>
-                    <th scope="col" className="col-hide-xs">Email</th>
+                    <th scope="col">Email</th>
                     <th scope="col" className="col-num">Rol</th>
                   </tr>
                 </thead>
                 <tbody>
                   {users.map((u) => (
                     <tr key={u.id}>
-                      <td style={{ fontWeight: 600, color: "var(--text-primary)" }}>
-                        {u.name}
-                        <span className="mobile-only-sub mono">{u.email}</span>
-                      </td>
-                      <td className="mono col-hide-xs">{u.email}</td>
+                      <td style={{ fontWeight: 600, color: "var(--text-primary)" }}>{u.name}</td>
+                      <td className="mono">{u.email}</td>
                       <td className="col-num">
                         <span className="status-badge status-neutral">{u.role}</span>
                       </td>

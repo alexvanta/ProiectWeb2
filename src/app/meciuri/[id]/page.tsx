@@ -288,26 +288,28 @@ export default async function MatchDetailPage({
                     Foaia de meci nu a fost depusă încă.
                   </div>
                 ) : (
-                  <table className="roster">
-                    <tbody>
-                      {sheet.entries.map((entry) => (
-                        <tr key={entry.id}>
-                          <td className="jersey tabular">{entry.shirtNumber ?? "—"}</td>
-                          <td>
-                            <Link
-                              href={`/jucatori/${entry.player.slug}`}
-                              style={{ fontWeight: 500, color: "var(--text-primary)" }}
-                            >
-                              {entry.player.fullName}
-                            </Link>
-                          </td>
-                          <td style={{ textAlign: "right", fontSize: "11.5px", color: "var(--text-muted)" }}>
-                            {entry.isStarter ? "Titular" : "Rezervă"} · {entry.player.position}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <div className="table-wrap">
+                    <table className="roster">
+                      <tbody>
+                        {sheet.entries.map((entry) => (
+                          <tr key={entry.id}>
+                            <td className="jersey tabular">{entry.shirtNumber ?? "—"}</td>
+                            <td>
+                              <Link
+                                href={`/jucatori/${entry.player.slug}`}
+                                style={{ fontWeight: 500, color: "var(--text-primary)" }}
+                              >
+                                {entry.player.fullName}
+                              </Link>
+                            </td>
+                            <td style={{ textAlign: "right", fontSize: "11.5px", color: "var(--text-muted)" }}>
+                              {entry.isStarter ? "Titular" : "Rezervă"} · {entry.player.position}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </div>
             ))}
